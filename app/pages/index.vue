@@ -18,6 +18,7 @@ useSeoMeta({
         <HomeStack />
         <HomeAi />
         <HomeExperience />
+        <HomeProjects />
         <HomeBlog />
         <HomeContact />
     </div>
