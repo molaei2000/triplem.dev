@@ -382,8 +382,84 @@
             }
         }
     },
+    "projects": {
+        "label": "05 / Projects",
+        "caption": "Architecture becomes products",
+        "title": "Projects",
+        "sub": "Products and client work",
+        "intro": "In 2026 I led the front end of four Nuxt products for the {team} team: PWAs with server rendering, SEO, several languages and RTL support.",
+        "more": "More projects",
+        "moreSub": "Client and personal work",
+        "external": "{name}, opens in a new tab",
+        "newTab": "(opens in a new tab)",
+        "items": {
+            "kadiato": {
+                "kind": "Gift wishlists",
+                "year": "2026",
+                "summary": "A gift-wishlist social network for birthdays, weddings and holidays, built as a PWA. Lists travel by short link, QR code or an auto-generated Instagram story.",
+                "highlights": [
+                    "Public and private lists with mutual-follow visibility, plus gift tracking and confirmation.",
+                    "An occasion calendar with reminders, and themes people can customize.",
+                    "Server-rendered, SEO-ready pages in Persian (RTL), English, German, Turkish, Russian and Chinese."
+                ]
+            },
+            "kafiato": {
+                "kind": "Coffee subscriptions",
+                "year": "2026",
+                "summary": "A monthly coffee subscription that connects coffee lovers with cafes: prepaid plans, gift subscriptions and a digital coffee card with a rotating QR or 6-digit code.",
+                "highlights": [
+                    "One front end across the marketing site, the customer PWA and the cafe-owner panel.",
+                    "A panel where cafes run their online menu, accounting, customers, reservations and job postings.",
+                    "A wallet with cashback and referral rewards, and a cafe map with search and online table booking."
+                ]
+            },
+            "m1planner": {
+                "kind": "Planner",
+                "year": "2026",
+                "summary": "An all-in-one planner for people and teams on the web, as a PWA and on Android: tasks, projects, habits, notes, meetings, money, sleep and reading.",
+                "highlights": [
+                    "A customizable Today dashboard, calendar views, and team projects with role-based access.",
+                    "Markdown notes, reports, and export to Excel, CSV and JSON.",
+                    "Nine languages with RTL support, Solar Hijri and Gregorian calendars, and push, email and Telegram notifications."
+                ]
+            },
+            "herkoul": {
+                "kind": "Fitness coaching",
+                "year": "2026",
+                "summary": "A Persian fitness platform with personalized training and nutrition plans and online coaching.",
+                "highlights": [
+                    "A goal-based program catalog, progress tracking for weight, measurements and PRs, and exercise video demos.",
+                    "Ticket-based support from coaches.",
+                    "Free calorie and macro, 1RM, BMI, body-fat and barbell-plate calculators in a mobile-first, dark RTL interface."
+                ]
+            },
+            "tarazoo": {
+                "year": "2026",
+                "client": "Kherad Varzan Tarazoo",
+                "summary": "Legal-consultation platform with AI-assisted questions and paid sessions with lawyers."
+            },
+            "hayperdigital": {
+                "year": "2025",
+                "client": "Xiaomi Tabriz Representative Office",
+                "summary": "Company website."
+            },
+            "nctevo": {
+                "year": "2024",
+                "client": "NCT Tech Solutions",
+                "summary": "Server-rendered corporate site with service pages, a blog and a contact form."
+            },
+            "carallumafit": {
+                "year": "2024",
+                "summary": "Online store for weight-loss products."
+            },
+            "paytomoon": {
+                "client": "Personal project",
+                "summary": "Crypto payment gateway for online stores, with one-time payment links for businesses without a website."
+            }
+        }
+    },
     "blog": {
-        "label": "05 / Blog",
+        "label": "06 / Blog",
         "caption": "Products become writing",
         "title": "Blog",
         "intro": "Engineering notes on architecture, rendering and interface craft.",
@@ -430,7 +506,7 @@
         }
     },
     "contact": {
-        "label": "06 / Contact",
+        "label": "07 / Contact",
         "caption": "Everything simplifies into one connection",
         "t1": "Let’s build",
         "t2": "something great",
