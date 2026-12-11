@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#8e887d" stroke-width="1"/></pattern></defs>
+<rect x="120" y="90" width="960" height="450" fill="url(#grid)" opacity="0.28"/>
+<rect x="160" y="160" width="220" height="310" rx="16" fill="#fbf8f2" stroke="#8e887d" stroke-width="2.5"/>
+<path d="M160 220H380" stroke="#8e887d" stroke-width="2"/>
+<circle cx="195" cy="190" r="6" fill="#8e887d"/>
+<circle cx="215" cy="190" r="6" fill="#8e887d"/>
+<circle cx="235" cy="190" r="6" fill="#8e887d"/>
+<rect x="190" y="250" width="160" height="14" rx="7" fill="#57534b"/>
+<rect x="190" y="285" width="110" height="12" rx="6" fill="#8e887d"/>
+<rect x="190" y="335" width="140" height="14" rx="7" fill="#57534b"/>
+<rect x="190" y="370" width="90" height="12" rx="6" fill="#8e887d"/>
+<rect x="440" y="140" width="320" height="350" rx="18" fill="#eae5da" stroke="#1b1a17" stroke-width="3"/>
+<path d="M440 200H760" stroke="#8e887d" stroke-width="2"/>
+<rect x="475" y="165" width="80" height="12" rx="6" fill="#8e887d"/>
+<rect x="470" y="235" width="260" height="75" rx="12" fill="#fbf8f2" stroke="#57534b" stroke-width="2"/>
+<path d="M500 272H680" stroke="#1b1a17" stroke-width="3"/>
+<circle cx="515" cy="272" r="4" fill="#57534b"/>
+<circle cx="530" cy="272" r="4" fill="#57534b"/>
+<rect x="470" y="335" width="260" height="110" rx="12" fill="#fbf8f2" stroke="#8f6f2e" stroke-width="3"/>
+<path d="M500 375H700" stroke="#8f6f2e" stroke-width="4"/>
+<path d="M500 410H630" stroke="#8f6f2e" stroke-width="3" stroke-opacity="0.8"/>
+<circle cx="515" cy="375" r="5" fill="#8f6f2e"/>
+<circle cx="530" cy="375" r="5" fill="#8f6f2e"/>
+<path d="M380 315H440" stroke="#1b1a17" stroke-width="3"/>
+<path d="M760 315H820" stroke="#1b1a17" stroke-width="3"/>
+<rect x="820" y="195" width="220" height="240" rx="16" fill="#fbf8f2" stroke="#8e887d" stroke-width="2.5"/>
+<path d="M820 255H1040" stroke="#8e887d" stroke-width="2"/>
+<rect x="850" y="290" width="160" height="14" rx="7" fill="#57534b"/>
+<rect x="850" y="325" width="120" height="14" rx="7" fill="#57534b"/>
+<rect x="850" y="360" width="90" height="14" rx="7" fill="#8e887d"/>
+<path d="M910 195V140C910 120 930 110 960 110H1040" stroke="#8f6f2e" stroke-width="2" stroke-dasharray="6 6"/>
+</svg>
