@@ -4,6 +4,11 @@ on:
     schedule:
         - cron: "0 4 * * *" # 04:00 UTC daily, adjust to your timezone
     workflow_dispatch: # manual trigger for testing
+        inputs:
+            model:
+                description: "Preferred Gemini model id (optional; falls back automatically)"
+                required: false
+                default: ""
 
 concurrency:
     group: daily-article
@@ -12,7 +17,7 @@ concurrency:
 jobs:
     write-post:
         runs-on: ubuntu-latest
-        timeout-minutes: 50
+        timeout-minutes: 15
         permissions:
             contents: write
             pull-requests: write
@@ -34,97 +39,11 @@ jobs:
               run: pnpm install --frozen-lockfile --ignore-scripts
 
             - name: Research and write post
-              uses: google-github-actions/run-gemini-cli@v0
               env:
-                  # Required so headless Gemini CLI trusts the checked-out repo folder.
-                  GEMINI_CLI_TRUST_WORKSPACE: "true"
-              with:
-                  gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-                  # Omit to use Gemini CLI's default model, or pin a specific model id from AI Studio.
-                  # gemini_model: "gemini-3.8-flash"
-                  settings: |
-                      {
-                          "model": {
-                              "maxSessionTurns": 70
-                          },
-                          "tools": {
-                              "core": [
-                                  "google_web_search",
-                                  "web_fetch",
-                                  "read_file",
-                                  "write_file",
-                                  "replace",
-                                  "list_directory",
-                                  "glob",
-                                  "grep_search",
-                                  "run_shell_command(node scripts/blog-cover.mjs)"
-                              ]
-                          },
-                          "telemetry": {
-                              "enabled": false
-                          }
-                      }
-                  prompt: |
-                      Today is ${{ env.TODAY }}. You are writing today's post for a bilingual Nuxt Content blog.
-
-                      Context:
-                      - English posts: content/en/blog/<slug>.md, served at /blog/<slug>
-                      - Persian posts: content/fa/blog/<slug>.md, served at /fa/blog/<slug>
-                      - The same slug in both folders is the same post (the language switcher depends on it).
-                      - Read content.config.ts first; frontmatter must match its schema.
-
-                      Steps:
-                      1. Read INTERESTS.md.
-                      2. Search for "^(title|date|tags):" in content/en/blog to see existing posts.
-                         Do not repeat a topic, announcement, or tip already covered.
-                         Reuse existing tags where they fit instead of inventing near-duplicates.
-                      3. Use google_web_search and web_fetch to find developments from the last 72 hours that
-                         match the interests. Prefer primary sources: official blogs, release notes,
-                         changelogs, RFCs, GitHub releases.
-                      4. Choose ONE post type:
-                         a) News: the most substantive new development you found.
-                         b) Pro tip: only if nothing new is substantive. Write one practical Nuxt or
-                            Next.js pro tip, picking the framework that was NOT used in the most recent
-                            pro-tip post. Fetch the current official docs (nuxt.com/docs, nextjs.org/docs)
-                            and verify every API, option, and default against them. Do not rely on memory;
-                            APIs change between major versions. Mark it with the tag "pro-tip".
-                      5. Choose a short kebab-case English topic. The slug is ${{ env.TODAY }}-<topic>
-                         (e.g. ${{ env.TODAY }}-nuxt-route-rules). Make sure it does not already exist in content/en/blog.
-                      6. Write content/en/blog/${{ env.TODAY }}-<topic>.md with this frontmatter (date unquoted):
-                         ---
-                         title: "<title>"
-                         description: "<150-160 characters, written for search results>"
-                         date: ${{ env.TODAY }}
-                         cover: /images/blog/${{ env.TODAY }}-<topic>.svg
-                         tags: [<lowercase-kebab-tags>]
-                         draft: false
-                         ---
-                         Body: no H1, because the title comes from frontmatter. 800-1200 words covering
-                         what changed or what the tip is, why it matters, concrete code examples,
-                         trade-offs and caveats. End with a "## Sources" section listing every URL you fetched and used.
-                      7. Write content/fa/blog/${{ env.TODAY }}-<topic>.md: a faithful Persian translation of the same post,
-                         with the same filename, date, tags, and draft value. Translate title, description, and
-                         headings (the Sources heading becomes "## منابع"). Keep code blocks, identifiers,
-                         API names, CLI commands, package names, and URLs in English. Keep the same cover line.
-                      8. Draw the cover. Read .github/blog-cover.md and follow it exactly. Look at one or two
-                         existing covers in public/images/blog/ for the house style (the files without -light).
-                         Write public/images/blog/${{ env.TODAY }}-<topic>.svg by hand: one clear idea from THIS
-                         article, drawn as line art in the site palette, gold on the thing the article is about.
-                         Then loop, at most three rounds:
-                         - node scripts/blog-cover.mjs check <slug>   (fix everything it reports)
-                         - node scripts/blog-cover.mjs build <slug>
-                         - Read public/images/blog/<slug>.png and judge it against the questions in the spec.
-                      9. Run node scripts/blog-cover.mjs ensure <slug>. It writes the light twin and the PNG and
-                         sets `cover:` in both posts.
-
-                      Rules:
-                      - Never set the `minutes` field; a build hook fills it.
-                      - Every factual claim must come from a page you actually fetched; link it inline.
-                      - Never invent version numbers, APIs, config options, benchmarks, or quotes.
-                      - Summarize in your own words; do not copy passages from sources.
-                      - Create only the two posts and the cover files (public/images/blog/<slug>.svg, and the
-                        <slug>-light.svg and <slug>.png the script derives from it). Modify nothing else.
-                      - The cover is your own drawing: no logos, trademarks, text, or images copied from sources.
+                  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+                  GEMINI_MODEL: ${{ inputs.model }}
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: node scripts/daily-article.mjs --skip-ensure
 
             # Safety net: validates the drawn cover, swaps in a generated one if it is missing or
             # invalid, builds the light twin + PNG, and sets `cover:` in both posts.
