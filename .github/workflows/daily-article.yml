@@ -16,7 +16,6 @@ jobs:
         permissions:
             contents: write
             pull-requests: write
-            id-token: write # Claude GitHub App auth
         steps:
             - uses: actions/checkout@v6
               with:
@@ -35,15 +34,36 @@ jobs:
               run: pnpm install --frozen-lockfile --ignore-scripts
 
             - name: Research and write post
-              uses: anthropics/claude-code-action@v1
+              uses: google-github-actions/run-gemini-cli@v0
+              env:
+                  # Required so headless Gemini CLI trusts the checked-out repo folder.
+                  GEMINI_CLI_TRUST_WORKSPACE: "true"
               with:
-                  # Subscription token (from `claude setup-token`), or swap for:
-                  # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-                  claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-                  claude_args: |
-                      --model claude-sonnet-5-5
-                      --max-turns 70
-                      --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(node scripts/blog-cover.mjs:*)"
+                  gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+                  # Omit to use Gemini CLI's default model, or pin a specific model id from AI Studio.
+                  # gemini_model: "gemini-3.8-flash"
+                  settings: |
+                      {
+                          "model": {
+                              "maxSessionTurns": 70
+                          },
+                          "tools": {
+                              "core": [
+                                  "google_web_search",
+                                  "web_fetch",
+                                  "read_file",
+                                  "write_file",
+                                  "replace",
+                                  "list_directory",
+                                  "glob",
+                                  "grep_search",
+                                  "run_shell_command(node scripts/blog-cover.mjs)"
+                              ]
+                          },
+                          "telemetry": {
+                              "enabled": false
+                          }
+                      }
                   prompt: |
                       Today is ${{ env.TODAY }}. You are writing today's post for a bilingual Nuxt Content blog.
 
@@ -55,10 +75,10 @@ jobs:
 
                       Steps:
                       1. Read INTERESTS.md.
-                      2. Grep for "^(title|date|tags):" in content/en/blog to see existing posts.
+                      2. Search for "^(title|date|tags):" in content/en/blog to see existing posts.
                          Do not repeat a topic, announcement, or tip already covered.
                          Reuse existing tags where they fit instead of inventing near-duplicates.
-                      3. Use WebSearch and WebFetch to find developments from the last 72 hours that
+                      3. Use google_web_search and web_fetch to find developments from the last 72 hours that
                          match the interests. Prefer primary sources: official blogs, release notes,
                          changelogs, RFCs, GitHub releases.
                       4. Choose ONE post type:
@@ -148,6 +168,6 @@ jobs:
                     COVER="![cover](https://github.com/${GITHUB_REPOSITORY}/blob/blog/${TODAY}/public/images/blog/${SLUG}.png?raw=true)"
                   fi
                   BODY=$(printf '%s\n\n%s\n\n%s' \
-                    "Automated daily post for ${TODAY} (en + fa), committed as draft: false. Check the sources, the Persian translation and the cover, then set draft: false in both files when you want it published." \
+                    "Automated daily post for ${TODAY} (en + fa). Check the sources, the Persian translation and the cover, then merge this PR when you want it published." \
                     "$COVER" "$COVER_NOTE")
                   gh pr create --title "📰 ${TITLE:-Daily post ${TODAY}}" --body "$BODY"
