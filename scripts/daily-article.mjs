@@ -157,19 +157,63 @@ function readExistingPosts() {
 }
 
 /**
- * Reads up to `count` recent hand-drawn dark covers as style references.
- * @param {number} count
+ * Distinct blueprint/diagram archetypes rotated by calendar day so consecutive
+ * covers never collapse into the same layout.
  */
-function readSampleCovers(count = 2) {
-    if (!existsSync(COVER_DIR)) return [];
-    const files = readdirSync(COVER_DIR)
-        .filter((f) => f.endsWith(".svg") && !f.endsWith("-light.svg"))
-        .sort()
-        .slice(-count);
-    return files.map((file) => ({
-        file,
-        svg: readFileSync(join(COVER_DIR, file), "utf8").trim(),
-    }));
+const COVER_ARCHETYPES = [
+    {
+        name: "Radial hub / concentric rings",
+        guidance:
+            "Concentric calibrated rings or broken arcs around a central focal core, with radial spokes/ticks and one gold-highlighted orbit, sector, or core node.",
+    },
+    {
+        name: "Branching tree / dependency DAG",
+        guidance:
+            "A clean node-and-edge graph (tree or DAG) flowing top-to-bottom or left-to-right with curved Bézier edges, crisp circular/diamond nodes, and one gold critical path.",
+    },
+    {
+        name: "Horizontal timeline / release rail",
+        guidance:
+            "A precision engineering ruler or horizontal rail spanning the safe area with tick marks, parallel branch tracks diverging/merging, and a gold active milestone.",
+    },
+    {
+        name: "Signal waveform / oscilloscope comparison",
+        guidance:
+            "A subtle coordinate frame with axes and ticks comparing two clean geometric waveforms, step curves, or bar profiles (before in subtle/muted, improved path or gained margin in gold).",
+    },
+    {
+        name: "Routing switchboard / fan-out pipeline",
+        guidance:
+            "Parallel horizontal lanes entering a central geometric junction/switch and fanning out to target nodes, with bypassed lanes dashed/muted and the active routed lane in gold.",
+    },
+    {
+        name: "Stacked architectural planes",
+        guidance:
+            "Three to four tilted parallelogram/isometric layers stacked vertically with vertical alignment pins or drop-lines passing through them and one highlighted gold plane.",
+    },
+    {
+        name: "Structured lattice / matrix grid",
+        guidance:
+            "A crisp geometric matrix of small tiles or nodes (e.g. 5×3 or 6×4) with selective connecting traces and one gold focal cluster or active cell standing out.",
+    },
+    {
+        name: "Gate / prism filter barrier",
+        guidance:
+            "Multiple incoming geometric rays or paths meeting a vertical prism, sieve, or shield barrier — rejected/stale paths stopping or turning dashed, the clean/patched stream continuing in gold.",
+    },
+];
+
+/**
+ * Picks today's primary + contrasting alternate visual archetype using the UTC
+ * day number so consecutive days are guaranteed different compositions.
+ * @param {string} today YYYY-MM-DD
+ */
+function pickCoverArchetypes(today) {
+    const dayIndex = Math.floor(Date.parse(`${today}T00:00:00Z`) / 86_400_000);
+    const len = COVER_ARCHETYPES.length;
+    const primary = COVER_ARCHETYPES[((dayIndex % len) + len) % len];
+    const alternate = COVER_ARCHETYPES[(((dayIndex + 3) % len) + len) % len];
+    return { primary: primary ?? COVER_ARCHETYPES[0], alternate: alternate ?? COVER_ARCHETYPES[1] };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -771,10 +815,10 @@ async function main() {
     const contentConfig = readFileSync(join(ROOT, "content.config.ts"), "utf8").trim();
     const coverSpec = readFileSync(join(ROOT, ".github", "blog-cover.md"), "utf8").trim();
     const { slugs, posts, tags, nextProTipFramework } = readExistingPosts();
-    const sampleCovers = readSampleCovers(2);
+    const coverArchetypes = pickCoverArchetypes(today);
 
     console.log(
-        `[daily-article] date=${today} existingPosts=${posts.length} nextProTip=${nextProTipFramework} models=${modelChain().join(" -> ")}`,
+        `[daily-article] date=${today} existingPosts=${posts.length} nextProTip=${nextProTipFramework} coverStyle="${coverArchetypes.primary?.name}" models=${modelChain().join(" -> ")}`,
     );
 
     const { news, proTipDoc } = await gatherPrimarySources(today, nextProTipFramework, posts);
@@ -910,17 +954,21 @@ ${enMarkdown}`;
     const title = enMarkdown.match(/^title:\s*"(.+)"$/m)?.[1] ?? slug;
     const description = enMarkdown.match(/^description:\s*"(.+)"$/m)?.[1] ?? "";
     const headings = [...enMarkdown.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1]).join(" · ");
-    const examplesBlock = sampleCovers
-        .map((c) => `### Example (${c.file})\n\`\`\`svg\n${c.svg}\n\`\`\``)
-        .join("\n\n");
 
-    const coverPrompt = `Draw a bespoke SVG cover for this technical blog post following the spec below EXACTLY.
+    const coverPrompt = `Draw a bespoke, original SVG cover for this technical blog post following the spec below EXACTLY.
 
 ## Spec (.github/blog-cover.md)
 ${coverSpec}
 
-## House style examples
-${examplesBlock}
+## Required visual composition (pick ONE of these two — whichever expresses this article's idea best)
+1. **${coverArchetypes.primary?.name}**: ${coverArchetypes.primary?.guidance}
+2. **${coverArchetypes.alternate?.name}**: ${coverArchetypes.alternate?.guidance}
+
+## Originality & geometry rules
+- Do NOT draw two generic browser/app windows side by side with three title-bar dots and stacked rounded cards.
+- Build a genuinely distinct engineering diagram whose geometry visually encodes THIS specific article's concept.
+- Use clean, valid SVG attributes (\`<path d="M... L...">\`, \`<line>\`, \`<rect>\`, \`<circle>\`, \`<polygon>\`, \`<polyline>\`, \`<ellipse>\`) — never mix \`y="..."\` onto a \`<path>\`.
+- Keep the background grid optional and subtle (dot pattern, ruler ticks, or hairline axes—vary it rather than repeating the exact same 40×40 box grid every time).
 
 ## This article
 - Slug: ${slug}
@@ -934,7 +982,7 @@ Return ONLY the raw \`<svg ...>...</svg>\` markup (no markdown explanation). One
     const coverResult = await callGemini({
         label: "3/3 Cover SVG",
         parts: [{ text: coverPrompt }],
-        temperature: 0.5,
+        temperature: 0.75,
         maxOutputTokens: 4096,
     });
 
@@ -990,8 +1038,9 @@ Return ONLY the fixed \`<svg ...>...</svg>\` markup.`,
 1. Is the subject obvious at a glance and readable at 280px wide?
 2. Is everything cleanly inside the safe area (no clipping or crowding the corner crop marks / bottom-right /// mark)?
 3. Is gold (#c8a45c) used purposefully on the key point of the article?
+4. Is the composition visually distinctive (NOT a generic pair of browser windows with 3 dots and stacked cards) and free of broken/missing paths?
 
-If all three answers are YES, reply with ONLY: OK
+If all four answers are YES, reply with ONLY: OK
 Otherwise return ONLY a revised, strictly valid \`<svg ...>...</svg>\` (same 6 dark-palette hex colours, no <text>, no style/class attributes).
 
 Current SVG:
