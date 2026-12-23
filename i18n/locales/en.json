@@ -1,6 +1,6 @@
 {
     "nuxtSiteConfig": {
-        "description": "Mohammad Mahdi Molaei — senior front-end engineer building scalable digital experiences with Vue, Nuxt, React and Next.js."
+        "description": "Mohammad Mahdi Molaei — senior software engineer building scalable full-stack web applications with Vue, Nuxt, React, Next.js, Node.js, Express and NestJS."
     },
     "nav": {
         "home": "Home",
@@ -23,13 +23,13 @@
     "hero": {
         "index": "00 / Index",
         "name": "Mohammad Mahdi Molaei",
-        "role": "Senior Front-End Developer — Vue / Nuxt, React / Next.js",
+        "role": "Senior Software Engineer — Vue / Nuxt, React / Next.js, Node.js / NestJS",
         "l1": "We build",
         "l2": "scalable",
         "l3": "digital",
         "l4": "experiences",
         "cta": "Selected work",
-        "stack": "Vue · Nuxt · React · Next.js · TypeScript",
+        "stack": "Vue · Nuxt · React · Next.js · Node.js · Express · NestJS · TypeScript",
         "fig": "Fig. 00 — /// realtime · drag, hover, click",
         "figTouch": "Fig. 00 — /// realtime",
         "hint": "Drag · Tap",
@@ -80,15 +80,15 @@
             "basedIn": "Based in",
             "basedInV": "Asia",
             "focus": "Focus",
-            "focusV": "Front-End Engineering",
+            "focusV": "Software Engineering (Full-Stack)",
             "primary": "Primary",
-            "primaryV": "Vue / Nuxt",
+            "primaryV": "Vue / Nuxt · Node.js",
             "also": "Also",
-            "alsoV": "React / Next.js",
+            "alsoV": "React / Next.js · Express · NestJS",
             "languages": "Languages",
             "languagesV": "English · فارسی · Azari"
         },
-        "p1a": "I’m a senior front-end engineer working mostly in Vue and Nuxt, and comfortably in React and Next.js.",
+        "p1a": "I’m a senior software engineer deeply specialized in front-end architecture (Vue, Nuxt, React, Next.js) and proficient in back-end development with Node.js, Express and NestJS.",
         "p1b": "I care about the parts users never see — boundaries, state, rendering strategy — because they decide how the parts users do see will feel.",
         "p2": "I’ve been building front ends since 2020: a learning management system for Smart-Sino UK, an ERP for inspection companies at NCT, and most recently Tarazoo, a server-rendered legal platform on Next.js.",
         "method": "Method — three stages, one system",
@@ -115,10 +115,10 @@
         "label": "About",
         "caption": "The person behind the system",
         "metaTitle": "About",
-        "metaDescription": "Mohammad Mahdi Molaei is a senior front-end engineer who has been building with Vue, Nuxt, React and Next.js since 2020.",
+        "metaDescription": "Mohammad Mahdi Molaei is a senior software engineer building scalable web applications with Vue, Nuxt, React, Next.js, Node.js, Express and NestJS.",
         "figcaption": "Fig. 01 — Mohammad Mahdi Molaei",
         "portraitAlt": "Portrait of Mohammad Mahdi Molaei in a dark three-piece suit and burgundy shirt",
-        "role": "Senior front-end engineer.",
+        "role": "Senior software engineer.",
         "p2": "I’ve been building front ends since 2020: a learning management system for Smart-Sino UK, an ERP for inspection companies at NCT, and most recently Tarazoo, a server-rendered legal platform on Next.js.",
         "p3": "I work in English and Persian, and I care that an interface holds up in both directions, left-to-right and right-to-left.",
         "cta": "Get in touch",
@@ -132,8 +132,8 @@
         "pathLink": "See the full timeline",
         "nowLabel": "Now",
         "nowUpdated": "Updated {date}",
-        "nowDate": "November 2026",
-        "now": "Open to my next front-end role since Tarazoo wrapped up in October 2026. Meanwhile, I’m building triplem.dev in the open and writing about front-end architecture.",
+        "nowDate": "December 2026",
+        "now": "Open to my next software engineering role (full-stack, front-end or Node.js back-end) since Tarazoo wrapped up in October 2026. Meanwhile, I’m building triplem.dev in the open and writing about web architecture.",
         "nowCta": "Start a conversation"
     },
     "teamPage": {
@@ -220,9 +220,13 @@
             "nuxt": "Primary meta-framework. Hybrid rendering, layers and modules for products that need speed, SEO and structure.",
             "react": "Second home. Hooks, server components and the patterns that transfer between ecosystems.",
             "next": "App Router, streaming and server-first data for React products.",
+            "node": "Server-side JavaScript runtime for APIs, services and full-stack TypeScript backends.",
+            "express": "Minimal, flexible HTTP framework for designing clean REST APIs and middleware pipelines.",
+            "nestjs": "Modular, TypeScript-first Node.js framework for structured back-end services with Prisma, TypeORM or Drizzle.",
             "tw": "Utility-first styling backed by design tokens, so themes and systems stay consistent.",
-            "arch": "Boundaries, state ownership, rendering strategy and performance budgets — the decisions that outlive components.",
-            "vuetify": "Material Design component framework for Vue, providing ready-to-use UI components and design consistency."
+            "arch": "Boundaries, state ownership, rendering strategy, API contracts and performance budgets — the decisions that outlive components.",
+            "vuetify": "Material Design component framework for Vue, providing ready-to-use UI components and design consistency.",
+            "docker": "Containerized builds and reproducible deployment environments for front-end and Node.js services."
         },
         "ts": "TypeScript",
         "js": "JavaScript",
@@ -231,6 +235,9 @@
         "nuxt": "Nuxt.js",
         "react": "React",
         "next": "Next.js",
+        "node": "Node.js",
+        "express": "Express",
+        "nestjs": "NestJS",
         "tw": "Tailwind",
         "arch": "Architecture",
         "vuetify": "Vuetify",
@@ -464,7 +471,7 @@
         "title": "Blog",
         "intro": "Engineering notes on architecture, rendering and interface craft.",
         "pageIntro": "Engineering notes on architecture, rendering and interface craft. Written to be useful a year from now.",
-        "metaDescription": "Articles by Mohammad Mahdi Molaei on front-end architecture, rendering and interface craft.",
+        "metaDescription": "Articles by Mohammad Mahdi Molaei on software architecture, full-stack web engineering, rendering and interface craft.",
         "all": "All posts",
         "allHint": "Search or filter by topic",
         "seeAll": "All posts",
@@ -594,15 +601,15 @@
     },
     "availability": {
         "badge": "Open to work",
-        "badgeLabel": "Open to work: talk to me about a front-end role",
+        "badgeLabel": "Open to work: talk to me about a software engineering role",
         "when": "Now",
         "title": "Open to the next chapter",
-        "body": "Tarazoo wrapped up in October 2026. I’m looking for my next front-end role, in Vue / Nuxt or React / Next.js.",
+        "body": "Tarazoo wrapped up in October 2026. I’m looking for my next software engineering role — full-stack, front-end or Node.js back-end (Vue / Nuxt, React / Next.js, Node / Express / NestJS).",
         "cta": "Talk about a role",
-        "path": "Next front-end role"
+        "path": "Next software engineering role"
     },
     "footer": {
-        "role": "Senior Front-End Developer",
+        "role": "Senior Software Engineer",
         "top": "Back to top",
         "elsewhere": "Elsewhere",
         "support": "Support my work"

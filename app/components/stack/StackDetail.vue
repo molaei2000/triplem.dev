@@ -21,10 +21,17 @@ const shippedInExperience = computed(() =>
         .map((e) => e.id)
         .join(" · "),
 );
-const rows = computed(() => [
-    { key: "connects", label: t("stack.connects"), value: relatedLabels.value, muted: false },
-    { key: "shipped", label: t("stack.shipped"), value: shippedInExperience.value, muted: true },
-]);
+const rows = computed(() =>
+    [
+        { key: "connects", label: t("stack.connects"), value: relatedLabels.value, muted: false },
+        {
+            key: "shipped",
+            label: t("stack.shipped"),
+            value: shippedInExperience.value,
+            muted: true,
+        },
+    ].filter((r) => Boolean(r.value)),
+);
 </script>
 
 <template>

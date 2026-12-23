@@ -2,7 +2,7 @@ const meta = {
     id: "triplem",
     name: "triplem.dev",
     description:
-        "Mohammad Mahdi Molaei — senior front-end engineer building scalable digital experiences with Vue, Nuxt, React and Next.js.",
+        "Mohammad Mahdi Molaei — senior software engineer building scalable full-stack web applications with Vue, Nuxt, React, Next.js, Node.js, Express and NestJS.",
     siteUrl: "https://triplem.dev",
     author: {
         name: "Mohammad Mahdi Molaei",
@@ -10,8 +10,8 @@ const meta = {
         image: "https://avatars.githubusercontent.com/u/56272245?v=4",
         email: "mahdi.molaei2000@gmail.com",
         description:
-            "Senior front-end engineer. I build interfaces that scale from pixels to products.",
-        jobTitle: "Senior Front-End Developer",
+            "Senior software engineer. I build scalable web applications from pixels to APIs.",
+        jobTitle: "Senior Software Engineer",
     },
     social: {
         github: "https://github.com/molaei2000",

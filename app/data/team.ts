@@ -38,7 +38,7 @@ export const CORE_TEAM: TeamMember[] = [
     },
     {
         id: "mohammadMahdi",
-        role: "frontend",
+        role: "fullstack",
         photo: { src: "/images/team/mohammad-mahdi.webp", width: 600, height: 800 },
         page: "/about",
     },

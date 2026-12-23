@@ -12,6 +12,9 @@ export type StackId =
     | "nuxt"
     | "react"
     | "next"
+    | "node"
+    | "express"
+    | "nestjs"
     | "tw"
     | "arch"
     | "vuetify"
@@ -22,7 +25,6 @@ export type StackId =
     | "reacthookform"
     | "zod"
     | "docker"
-    | "arch"
     | "sentry";
 
 export interface StackNode {
@@ -42,20 +44,24 @@ export const STACK_NODES: StackNode[] = [
     { id: "ts", label: "TypeScript", x: 314, y: 64, group: "language" },
     { id: "js", label: "JavaScript", x: 170, y: 146, group: "language" },
     { id: "html", label: "HTML & CSS", x: 470, y: 146, group: "language" },
-    { id: "vue", label: "Vue", x: 80, y: 292, group: "framework" },
+    { id: "vue", label: "Vue", x: 80, y: 256, group: "framework" },
     {
         id: "nuxt",
         label: "Nuxt.js",
         x: 240,
-        y: 292,
+        y: 256,
         group: "framework",
         primary: true,
     },
-    { id: "react", label: "React", x: 392, y: 292, group: "framework" },
-    { id: "next", label: "Next.js", x: 548, y: 292, group: "framework" },
-    { id: "tw", label: "Tailwind", x: 150, y: 452, group: "craft" },
-    { id: "arch", label: "Architecture", x: 460, y: 452, group: "craft" },
-    { id: "vuetify", label: "Vuetify", x: 300, y: 452, group: "craft" },
+    { id: "react", label: "React", x: 396, y: 256, group: "framework" },
+    { id: "next", label: "Next.js", x: 548, y: 256, group: "framework" },
+    { id: "node", label: "Node.js", x: 146, y: 332, group: "framework" },
+    { id: "express", label: "Express", x: 314, y: 332, group: "framework" },
+    { id: "nestjs", label: "NestJS", x: 482, y: 332, group: "framework" },
+    { id: "tw", label: "Tailwind", x: 104, y: 452, group: "craft" },
+    { id: "vuetify", label: "Vuetify", x: 248, y: 452, group: "craft" },
+    { id: "docker", label: "Docker", x: 394, y: 452, group: "craft" },
+    { id: "arch", label: "Architecture", x: 534, y: 452, group: "craft" },
 ];
 
 export const STACK_EDGES: [StackId, StackId][] = [
@@ -63,14 +69,24 @@ export const STACK_EDGES: [StackId, StackId][] = [
     ["ts", "html"],
     ["ts", "nuxt"],
     ["ts", "next"],
+    ["ts", "node"],
+    ["ts", "nestjs"],
     ["js", "vue"],
     ["js", "react"],
+    ["js", "node"],
     ["vue", "nuxt"],
     ["react", "next"],
+    ["node", "express"],
+    ["node", "nestjs"],
     ["nuxt", "tw"],
     ["next", "tw"],
     ["nuxt", "arch"],
     ["next", "arch"],
+    ["express", "arch"],
+    ["nestjs", "arch"],
+    ["node", "docker"],
+    ["nestjs", "docker"],
+    ["docker", "arch"],
     ["html", "tw"],
     ["ts", "arch"],
     ["vuetify", "vue"],
