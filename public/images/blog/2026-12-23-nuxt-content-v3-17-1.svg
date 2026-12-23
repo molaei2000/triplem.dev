@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <!-- Background grid pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1" fill="#6f6b63" fill-opacity="0.3"/>
+    </pattern>
+    <!-- Glow filter for gold accent -->
+    <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Layer -->
+  <rect width="1200" height="630" fill="none"/>
+  <rect x="120" y="90" width="960" height="450" fill="url(#grid)" opacity="0.6"/>
+
+  <!-- COMPOSITION: Stacked Architectural Planes representing D1 Splitting and FTS5 Search -->
+  <g transform="translate(120, 90)">
+    
+    <!-- Plane 1: Base Application / Document Collections (Bottom Layer) -->
+    <g transform="translate(60, 360)">
+      <polygon points="0,0 600,-80 840,40 240,120" fill="#121210" fill-opacity="0.85" stroke="#a6a298" stroke-width="1.5"/>
+      <!-- Grid lines on plane -->
+      <line x1="150" y1="-20" x2="390" y2="100" stroke="#6f6b63" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+      <line x1="300" y1="-40" x2="540" y2="80" stroke="#6f6b63" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+      <!-- Component blocks -->
+      <rect x="80" y="10" width="120" height="40" rx="4" fill="#191916" stroke="#a6a298" stroke-width="1.5"/>
+      <rect x="220" y="-10" width="120" height="40" rx="4" fill="#191916" stroke="#a6a298" stroke-width="1.5"/>
+      <rect x="360" y="-30" width="120" height="40" rx="4" fill="#191916" stroke="#a6a298" stroke-width="1.5"/>
+      <!-- Label representation -->
+      <line x1="100" y1="30" x2="160" y2="30" stroke="#a6a298" stroke-width="2"/>
+      <line x1="240" y1="10" x2="300" y2="10" stroke="#a6a298" stroke-width="2"/>
+      <line x1="380" y1="-10" x2="440" y2="-10" stroke="#a6a298" stroke-width="2"/>
+    </g>
+
+    <!-- Plane 2: Cloudflare D1 Splitting Layer (Middle Layer) -->
+    <g transform="translate(120, 230)">
+      <polygon points="0,0 600,-80 840,40 240,120" fill="#121210" fill-opacity="0.9" stroke="#f2efe8" stroke-width="2"/>
+      <!-- Split mechanism visualization: vertical cut lines -->
+      <line x1="280" y1="15" x2="280" y2="95" stroke="#6f6b63" stroke-width="1.5" stroke-dasharray="6 3"/>
+      <line x1="520" y1="-15" x2="520" y2="65" stroke="#6f6b63" stroke-width="1.5" stroke-dasharray="6 3"/>
+      
+      <!-- Split chunks -->
+      <rect x="100" y="20" width="140" height="55" rx="6" fill="#191916" stroke="#f2efe8" stroke-width="2"/>
+      <line x1="120" y1="40" x2="190" y2="40" stroke="#f2efe8" stroke-width="2"/>
+      <line x1="120" y1="55" x2="160" y2="55" stroke="#a6a298" stroke-width="1.5"/>
+
+      <rect x="300" y="-5" width="140" height="55" rx="6" fill="#191916" stroke="#f2efe8" stroke-width="2"/>
+      <line x1="320" y1="15" x2="390" y2="15" stroke="#f2efe8" stroke-width="2"/>
+      <line x1="320" y1="30" x2="360" y2="30" stroke="#a6a298" stroke-width="1.5"/>
+
+      <rect x="500" y="-30" width="140" height="55" rx="6" fill="#191916" stroke="#f2efe8" stroke-width="2"/>
+      <line x1="520" y1="-10" x2="590" y2="-10" stroke="#f2efe8" stroke-width="2"/>
+      <line x1="520" y1="5" x2="560" y2="5" stroke="#a6a298" stroke-width="1.5"/>
+    </g>
+
+    <!-- Plane 3: FTS5 Multi-Field Search & Indexing (GOLD HIGHLIGHTED TOP LAYER) -->
+    <g transform="translate(180, 100)">
+      <polygon points="0,0 600,-80 840,40 240,120" fill="#191916" fill-opacity="0.95" stroke="#c8a45c" stroke-width="3" filter="url(#gold-glow)"/>
+      
+      <!-- Search Matrix / Vector Node Representation -->
+      <circle cx="180" cy="35" r="8" fill="#c8a45c"/>
+      <circle cx="360" cy="10" r="8" fill="#c8a45c"/>
+      <circle cx="540" cy="-15" r="8" fill="#c8a45c"/>
+      
+      <line x1="180" y1="35" x2="360" y2="10" stroke="#c8a45c" stroke-width="2.5"/>
+      <line x1="360" y1="10" x2="540" y2="-15" stroke="#c8a45c" stroke-width="2.5"/>
+
+      <!-- Code block representation (FTS5 Query match) -->
+      <rect x="220" y="35" width="280" height="50" rx="6" fill="#121210" stroke="#c8a45c" stroke-width="2"/>
+      <!-- Abstract syntax bars mimicking multi-field search query -->
+      <line x1="245" y1="53" x2="330" y2="53" stroke="#f2efe8" stroke-width="2.5"/>
+      <line x1="350" y1="53" x2="420" y2="53" stroke="#c8a45c" stroke-width="2.5"/>
+      <line x1="245" y1="70" x2="290" y2="70" stroke="#a6a298" stroke-width="1.5"/>
+      <line x1="310" y1="70" x2="390" y2="70" stroke="#a6a298" stroke-width="1.5"/>
+    </g>
+
+    <!-- Vertical Alignment & Data Flow Drop-Lines -->
+    <!-- Left vertical connector -->
+    <path d="M 280 180 L 220 310 L 160 460" stroke="#c8a45c" stroke-width="2" stroke-dasharray="4 4" opacity="0.8"/>
+    <circle cx="280" cy="180" r="4" fill="#c8a45c"/>
+    <circle cx="220" cy="310" r="4" fill="#f2efe8"/>
+    <circle cx="160" cy="460" r="4" fill="#a6a298"/>
+
+    <!-- Center vertical connector -->
+    <path d="M 460 155 L 400 285 L 340 435" stroke="#c8a45c" stroke-width="2" stroke-dasharray="4 4" opacity="0.8"/>
+    <circle cx="460" cy="155" r="4" fill="#c8a45c"/>
+    <circle cx="400" cy="285" r="4" fill="#f2efe8"/>
+    <circle cx="340" cy="435" r="4" fill="#a6a298"/>
+
+    <!-- Right vertical connector -->
+    <path d="M 640 130 L 580 260 L 520 410" stroke="#6f6b63" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="640" cy="130" r="4" fill="#c8a45c"/>
+    <circle cx="580" cy="260" r="4" fill="#f2efe8"/>
+    <circle cx="520" cy="410" r="4" fill="#a6a298"/>
+
+    <!-- Dimension / Precision Engineering Ticks at Edges -->
+    <g stroke="#6f6b63" stroke-width="1.5">
+      <!-- Left axis tick marks -->
+      <line x1="20" y1="180" x2="35" y2="180"/>
+      <line x1="20" y1="310" x2="35" y2="310"/>
+      <line x1="20" y1="460" x2="35" y2="460"/>
+      <line x1="27" y1="180" x2="27" y2="460"/>
+
+      <!-- Top horizontal alignment rule -->
+      <line x1="180" y1="20" x2="780" y2="20"/>
+      <line x1="180" y1="12" x2="180" y2="20"/>
+      <line x1="480" y1="12" x2="480" y2="20"/>
+      <line x1="780" y1="12" x2="780" y2="20"/>
+    </g>
+
+    <!-- Version badge indicator block -->
+    <g transform="translate(740, 15)">
+      <rect x="0" y="0" width="120" height="32" rx="4" fill="#191916" stroke="#c8a45c" stroke-width="1.5"/>
+      <!-- v3.17.1 abstract representation -->
+      <circle cx="16" cy="16" r="5" fill="#c8a45c"/>
+      <line x1="32" y1="16" x2="60" y2="16" stroke="#f2efe8" stroke-width="2"/>
+      <line x1="72" y1="16" x2="104" y2="16" stroke="#c8a45c" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
