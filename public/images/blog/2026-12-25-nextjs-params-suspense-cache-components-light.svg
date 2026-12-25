@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dotgrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#8e887d" fill-opacity="0.35"/>
+    </pattern>
+    <linearGradient id="fadeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8f6f2e" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#8f6f2e" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#8f6f2e" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="fadeSubtle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#57534b" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#57534b" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="630" fill="url(#dotgrid)" />
+
+  <!-- Coordinate & Ruler Ticks (Muted blueprint styling) -->
+  <g stroke="#8e887d" stroke-width="1" opacity="0.4">
+    <line x1="120" y1="90" x2="1080" y2="90" stroke-dasharray="4 4" />
+    <line x1="120" y1="540" x2="1080" y2="540" stroke-dasharray="4 4" />
+    <line x1="120" y1="90" x2="120" y2="540" />
+    <line x1="1080" y1="90" x2="1080" y2="540" />
+    <!-- Ticks -->
+    <path d="M 120 150 H 128 M 120 210 H 128 M 120 270 H 128 M 120 330 H 128 M 120 390 H 128 M 120 450 H 128 M 120 510 H 128" />
+    <path d="M 1080 150 H 1072 M 1080 210 H 1072 M 1080 270 H 1072 M 1080 330 H 1072 M 1080 390 H 1072 M 1080 450 H 1072 M 1080 510 H 1072" />
+  </g>
+
+  <!-- Title / Concept schematic: Gate / Prism Filter Barrier (Composition #2) -->
+  <!-- Incoming Request / Params stream -->
+  <g stroke-width="2">
+    <!-- Inactive / Blocked Top Lane -->
+    <path d="M 160 180 H 380 L 420 220 H 520" stroke="#8e887d" stroke-dasharray="6 6" opacity="0.7" />
+    <circle cx="160" cy="180" r="4" fill="#8e887d" />
+
+    <!-- Inactive / Bypassed Bottom Lane -->
+    <path d="M 160 450 H 380 L 420 400 H 520" stroke="#8e887d" stroke-dasharray="6 6" opacity="0.7" />
+    <circle cx="160" cy="450" r="4" fill="#8e887d" />
+
+    <!-- THE GOLD ACTIVE PATH: Await Params & Suspense boundary optimization -->
+    <path d="M 160 315 H 350 L 410 315 L 450 315 L 520 315 L 580 315 L 640 315 L 700 315 H 1040" stroke="url(#fadeGold)" stroke-width="3.5" />
+    <circle cx="160" cy="315" r="6" fill="#8f6f2e" />
+  </g>
+
+  <!-- Elevated Background Panels representing Suspense / Cache boundary zones -->
+  <!-- Left Panel: Incoming Params -->
+  <rect x="180" y="240" width="160" height="150" rx="8" fill="#fbf8f2" stroke="#57534b" stroke-width="1.5" opacity="0.9" />
+  <g stroke="#57534b" stroke-width="1.5">
+    <line x1="200" y1="280" x2="280" y2="280" />
+    <line x1="200" y1="310" x2="310" y2="310" />
+    <line x1="200" y1="340" x2="250" y2="340" />
+  </g>
+
+  <!-- Central Barrier / Gate: Suspense boundary & Prerender Filter -->
+  <g transform="translate(540, 160)">
+    <!-- Surface knockout box -->
+    <rect x="0" y="0" width="120" height="310" rx="6" fill="#eae5da" stroke="#1b1a17" stroke-width="2" />
+    
+    <!-- Internal filter logic lines -->
+    <line x1="60" y1="30" x2="60" y2="280" stroke="#8e887d" stroke-width="1.5" stroke-dasharray="3 3" />
+    
+    <!-- Gate brackets -->
+    <path d="M 30 70 H 90 M 30 240 H 90" stroke="#57534b" stroke-width="2" />
+    
+    <!-- The exact Gold prism/filter node where await params positioning unlocks ISR & Prerender -->
+    <polygon points="45,135 75,155 75,175 45,195" fill="#fbf8f2" stroke="#8f6f2e" stroke-width="3" />
+    <circle cx="60" cy="165" r="3" fill="#8f6f2e" />
+  </g>
+
+  <!-- Right Panel: Output Targets (Prerendered / Cached vs Dynamic Unlisted) -->
+  <g transform="translate(740, 180)">
+    <!-- Top target: Prerendered Static Shell -->
+    <rect x="0" y="0" width="220" height="90" rx="6" fill="#fbf8f2" stroke="#57534b" stroke-width="1.5" />
+    <line x1="20" y1="35" x2="140" y2="35" stroke="#1b1a17" stroke-width="2" />
+    <line x1="20" y1="60" x2="90" y2="60" stroke="#57534b" stroke-width="1.5" />
+    <!-- Mini code-block simulation (bars) -->
+    <rect x="160" y="30" width="35" height="30" rx="4" fill="#eae5da" stroke="#8e887d" stroke-width="1" />
+
+    <!-- Bottom target: ISR / Cached dynamic route -->
+    <rect x="0" y="160" width="220" height="90" rx="6" fill="#fbf8f2" stroke="#8f6f2e" stroke-width="2" />
+    <line x1="20" y1="195" x2="150" y2="195" stroke="#8f6f2e" stroke-width="2.5" />
+    <line x1="20" y1="220" x2="100" y2="220" stroke="#57534b" stroke-width="1.5" />
+    <!-- Active gold indicator badge -->
+    <rect x="160" y="190" width="35" height="30" rx="4" fill="#eae5da" stroke="#8f6f2e" stroke-width="1.5" />
+    <circle cx="177" cy="205" r="4" fill="#8f6f2e" />
+  </g>
+
+  <!-- Connecting Data Branches (Fan out from Filter Gate) -->
+  <g stroke-width="1.5" stroke="#57534b">
+    <path d="M 660 315 L 700 225 H 740" />
+    <path d="M 660 315 L 700 395 H 740" stroke="#8f6f2e" stroke-width="2.5" />
+  </g>
+
+  <!-- Additional Blueprint Code/Architecture Detail Nodes -->
+  <g transform="translate(360, 80)" fill="#fbf8f2" stroke="#8e887d" stroke-width="1">
+    <rect x="0" y="0" width="100" height="40" rx="4" />
+    <line x1="12" y1="20" x2="50" y2="20" stroke="#57534b" stroke-width="2" />
+    <circle cx="75" cy="20" r="4" fill="#57534b" />
+  </g>
+
+  <g transform="translate(860, 480)" fill="#fbf8f2" stroke="#8e887d" stroke-width="1">
+    <rect x="0" y="0" width="120" height="36" rx="4" />
+    <line x1="12" y1="18" x2="70" y2="18" stroke="#57534b" stroke-width="1.5" />
+    <circle cx="95" cy="18" r="3" fill="#8f6f2e" />
+  </g>
+
+  <!-- Dimension line / precision marker -->
+  <g stroke="#8e887d" stroke-width="1" opacity="0.6">
+    <line x1="160" y1="510" x2="1040" y2="510" stroke-dasharray="2 4" />
+    <line x1="160" y1="505" x2="160" y2="515" />
+    <line x1="600" y1="505" x2="600" y2="515" />
+    <line x1="1040" y1="505" x2="1040" y2="515" />
+  </g>
+</svg>
