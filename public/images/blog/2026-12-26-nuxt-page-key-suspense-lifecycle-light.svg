@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dotgrid" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1" fill="#8e887d" fill-opacity="0.3"/>
+    </pattern>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8f6f2e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#8f6f2e" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="630" fill="url(#dotgrid)"/>
+
+  <!-- Blueprint Axes / Guides -->
+  <line x1="120" y1="90" x2="120" y2="540" stroke="#8e887d" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+  <line x1="1080" y1="90" x2="1080" y2="540" stroke="#8e887d" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+  <line x1="120" y1="540" x2="1080" y2="540" stroke="#8e887d" stroke-width="1" stroke-opacity="0.4"/>
+  <line x1="120" y1="90" x2="1080" y2="90" stroke="#8e887d" stroke-width="1" stroke-opacity="0.4"/>
+
+  <!-- COMPOSITION: Stacked Architectural Planes (Composition Option 1) -->
+  <!-- Layer 1: Base Runtime / Suspense Boundary -->
+  <g transform="translate(0, 40)">
+    <polygon points="260,380 600,450 940,380 600,310" fill="#eae5da" stroke="#8e887d" stroke-width="2"/>
+    <!-- Internal architectural tracks/components (abstracted bars instead of text) -->
+    <line x1="420" y1="380" x2="520" y2="400" stroke="#57534b" stroke-width="1.5"/>
+    <line x1="680" y1="400" x2="780" y2="380" stroke="#57534b" stroke-width="1.5"/>
+    <rect x="560" y="360" width="80" height="30" rx="4" fill="#fbf8f2" stroke="#8e887d" stroke-width="1.5"/>
+  </g>
+
+  <!-- Layer 2: NuxtPage Router Core -->
+  <g transform="translate(0, -10)">
+    <polygon points="230,290 600,375 970,290 600,205" fill="#eae5da" stroke="#57534b" stroke-width="2.5"/>
+    <!-- Internal component lifecycle representation -->
+    <circle cx="480" cy="270" r="10" fill="#fbf8f2" stroke="#57534b" stroke-width="2"/>
+    <circle cx="600" cy="295" r="12" fill="#fbf8f2" stroke="#57534b" stroke-width="2"/>
+    <circle cx="720" cy="270" r="10" fill="#fbf8f2" stroke="#57534b" stroke-width="2"/>
+    <line x1="490" y1="270" x2="588" y2="292" stroke="#57534b" stroke-width="1.5"/>
+    <line x1="612" y1="292" x2="710" y2="270" stroke="#57534b" stroke-width="1.5"/>
+  </g>
+
+  <!-- Layer 3: GOLD HIGHLIGHTED PLANE - Dynamic pageKey Function Interceptor -->
+  <g transform="translate(0, -60)">
+    <!-- Subtle glow behind gold layer -->
+    <polygon points="200,200 600,300 1000,200 600,100" fill="url(#glow)"/>
+    <polygon points="200,200 600,300 1000,200 600,100" fill="#fbf8f2" fill-opacity="0.85" stroke="#8f6f2e" stroke-width="3.5"/>
+    
+    <!-- Code block representation inside the golden API plane -->
+    <rect x="360" y="165" width="480" height="70" rx="6" fill="#eae5da" stroke="#8f6f2e" stroke-width="2"/>
+    <!-- Abstracted syntax lines inside code window -->
+    <line x1="390" y1="188" x2="540" y2="188" stroke="#8f6f2e" stroke-width="3" stroke-linecap="round"/>
+    <line x1="390" y1="212" x2="480" y2="212" stroke="#57534b" stroke-width="2" stroke-linecap="round"/>
+    <line x1="500" y1="212" x2="620" y2="212" stroke="#1b1a17" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="800" cy="200" r="6" fill="#8f6f2e"/>
+  </g>
+
+  <!-- Vertical Alignment Pins / Lifecycle Drop-Lines passing through all layers -->
+  <!-- Left pin -->
+  <line x1="350" y1="140" x2="350" y2="445" stroke="#8f6f2e" stroke-width="1.5" stroke-dasharray="6 4" stroke-opacity="0.7"/>
+  <circle cx="350" cy="140" r="4" fill="#8f6f2e"/>
+  <circle cx="350" cy="445" r="4" fill="#8e887d"/>
+
+  <!-- Center primary pin (The Fix) -->
+  <line x1="600" y1="110" x2="600" y2="500" stroke="#8f6f2e" stroke-width="3"/>
+  <circle cx="600" cy="110" r="7" fill="#8f6f2e"/>
+  <circle cx="600" cy="300" r="9" fill="#8f6f2e"/>
+  <circle cx="600" cy="500" r="7" fill="#8f6f2e"/>
+
+  <!-- Right pin -->
+  <line x1="850" y1="140" x2="850" y2="445" stroke="#8f6f2e" stroke-width="1.5" stroke-dasharray="6 4" stroke-opacity="0.7"/>
+  <circle cx="850" cy="140" r="4" fill="#8f6f2e"/>
+  <circle cx="850" cy="445" r="4" fill="#8e887d"/>
+
+  <!-- Dimension Ticks / Engineering scale accents -->
+  <g stroke="#8e887d" stroke-width="1.5">
+    <line x1="120" y1="520" x2="135" y2="520"/>
+    <line x1="127.5" y1="520" x2="127.5" y2="530"/>
+    <line x1="120" y1="530" x2="1080" y2="530"/>
+    <line x1="1080" y1="520" x2="1065" y2="520"/>
+    <line x1="1072.5" y1="520" x2="1072.5" y2="530"/>
+  </g>
+
+  <!-- Side Callout / Blueprint node marker -->
+  <g transform="translate(900, 110)">
+    <line x1="0" y1="0" x2="60" y2="-30" stroke="#8f6f2e" stroke-width="1.5"/>
+    <circle cx="60" cy="-30" r="3" fill="#8f6f2e"/>
+    <rect x="60" y="-48" width="90" height="24" rx="3" fill="#eae5da" stroke="#8f6f2e" stroke-width="1.5"/>
+    <line x1="72" y1="-36" x2="102" y2="-36" stroke="#8f6f2e" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="110" y1="-36" x2="138" y2="-36" stroke="#57534b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
