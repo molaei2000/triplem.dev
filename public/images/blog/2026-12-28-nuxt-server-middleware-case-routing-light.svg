@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dotgrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1" fill="#8e887d" fill-opacity="0.3"/>
+    </pattern>
+    <pattern id="rail-grid" width="1200" height="630" patternUnits="userSpaceOnUse">
+      <line x1="120" y1="0" x2="120" y2="630" stroke="#8e887d" stroke-width="0.5" stroke-opacity="0.2"/>
+      <line x1="1080" y1="0" x2="1080" y2="630" stroke="#8e887d" stroke-width="0.5" stroke-opacity="0.2"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#dotgrid)"/>
+  <rect width="1200" height="630" fill="url(#rail-grid)"/>
+
+  <!-- Background architectural axes / engineering ruler frames -->
+  <g stroke="#8e887d" stroke-width="1" stroke-opacity="0.4">
+    <line x1="120" y1="120" x2="1080" y2="120"/>
+    <line x1="120" y1="510" x2="1080" y2="510"/>
+    <!-- Ruler ticks top -->
+    <path d="M 120 115 v 10 M 180 117 v 6 M 240 117 v 6 M 300 115 v 10 M 360 117 v 6 M 420 117 v 6 M 480 115 v 10 M 540 117 v 6 M 600 117 v 6 M 660 115 v 10 M 720 117 v 6 M 780 117 v 6 M 840 115 v 10 M 900 117 v 6 M 960 117 v 6 M 1020 115 v 10 M 1080 115 v 10" />
+    <!-- Ruler ticks bottom -->
+    <path d="M 120 515 v -10 M 180 513 v -6 M 240 513 v -6 M 300 515 v -10 M 360 513 v -6 M 420 513 v -6 M 480 515 v -10 M 540 513 v -6 M 600 513 v -6 M 660 515 v -10 M 720 513 v -6 M 780 513 v -6 M 840 515 v -10 M 900 513 v -6 M 960 513 v -6 M 1020 515 v -10 M 1080 515 v -10" />
+  </g>
+
+  <!-- ================= COMPOSITION 1: GATE / PRISM FILTER BARRIER ================= -->
+  <!-- Idea: Incoming requests (various casing / encoded slashes) meeting two barriers:
+       1) Nitro Server Middleware (mismatched/leaking due to case/encoding bugs - dashed/red rect)
+       2) API Route Authorization (Solid, impenetrable gold-patched security check point) -->
+
+  <!-- Incoming Request Stream (Left side) -->
+  <g stroke-width="2">
+    <!-- Stream 1: Case Mismatch Attack -->
+    <path d="M 150 200 L 320 200" stroke="#57534b"/>
+    <!-- Stream 2: Encoded Slash Bypass -->
+    <path d="M 150 315 L 320 315" stroke="#57534b"/>
+    <!-- Stream 3: Valid Authorized Request -->
+    <path d="M 150 430 L 320 430" stroke="#1b1a17"/>
+
+    <!-- Code/Route signature blocks (No text, abstract rounded rect representation) -->
+    <rect x="160" y="185" width="70" height="30" rx="6" fill="#fbf8f2" stroke="#8e887d"/>
+    <rect x="160" y="300" width="70" height="30" rx="6" fill="#fbf8f2" stroke="#8e887d"/>
+    <rect x="160" y="415" width="70" height="30" rx="6" fill="#fbf8f2" stroke="#8e887d"/>
+
+    <!-- Little indicator dots inside blocks -->
+    <circle cx="180" cy="200" r="4" fill="#57534b"/>
+    <circle cx="180" cy="315" r="4" fill="#57534b"/>
+    <circle cx="180" cy="430" r="4" fill="#1b1a17"/>
+    <line x1="200" y1="200" x2="215" y2="200" stroke="#57534b"/>
+    <line x1="200" y1="315" x2="215" y2="315" stroke="#57534b"/>
+    <line x1="200" y1="430" x2="215" y2="430" stroke="#1b1a17"/>
+  </g>
+
+  <!-- BARRIER 1: Nitro Server Middleware (Flawed / Leaky Filter) -->
+  <g transform="translate(360, 150)">
+    <rect x="0" y="0" width="140" height="330" rx="8" fill="#fbf8f2" stroke="#8e887d" stroke-width="2"/>
+    <!-- Internal blueprint panel details -->
+    <line x1="20" y1="40" x2="120" y2="40" stroke="#8e887d" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="20" y1="165" x2="120" y2="165" stroke="#8e887d" stroke-width="1"/>
+    <line x1="20" y1="290" x2="120" y2="290" stroke="#8e887d" stroke-width="1" stroke-dasharray="4 4"/>
+
+    <!-- Mock components inside middleware box -->
+    <rect x="30" y="60" width="80" height="24" rx="4" fill="#eae5da" stroke="#8e887d"/>
+    <rect x="30" y="185" width="80" height="24" rx="4" fill="#eae5da" stroke="#8e887d"/>
+
+    <!-- Warning / Leak indicators (Mismatched Case / Encoded Slash slip-through) -->
+    <path d="M 120 50 L 140 50" stroke="#57534b" stroke-dasharray="2 2"/>
+    <path d="M 120 175 L 140 175" stroke="#57534b" stroke-dasharray="2 2"/>
+    <path d="M 120 280 L 140 280" stroke="#1b1a17" stroke-width="2"/>
+  </g>
+
+  <!-- Middle Divergence Zone: Leaking paths vs Stopped paths -->
+  <g stroke-width="2">
+    <!-- Path 1 (Case mismatch): Bypasses middleware, gets blocked or flagged -->
+    <path d="M 500 200 C 580 200 620 160 700 160" stroke="#57534b" stroke-dasharray="6 6"/>
+    <!-- Path 2 (Encoded slash): Slips through to application pages -->
+    <path d="M 500 315 C 580 315 620 240 700 240" stroke="#57534b" stroke-dasharray="6 6"/>
+    <!-- Path 3 (Clean route): Proceeds normally -->
+    <path d="M 500 430 L 720 430" stroke="#1b1a17"/>
+  </g>
+
+  <!-- BARRIER 2: The Gold Standard (API Route Authorization - Secure Guard) -->
+  <g transform="translate(720, 120)">
+    <!-- Main structural enclosure for the secure patch -->
+    <rect x="0" y="0" width="180" height="390" rx="10" fill="#fbf8f2" stroke="#8f6f2e" stroke-width="3"/>
+    
+    <!-- Inner knockout / surface plate -->
+    <rect x="15" y="15" width="150" height="360" rx="6" fill="#eae5da" stroke="#8f6f2e" stroke-opacity="0.5" stroke-width="1"/>
+
+    <!-- Blueprint circuit patterns representing secure validation -->
+    <line x1="30" y1="60" x2="150" y2="60" stroke="#8f6f2e" stroke-opacity="0.6" stroke-width="1.5"/>
+    <line x1="30" y1="120" x2="150" y2="120" stroke="#8e887d" stroke-width="1"/>
+    <line x1="30" y1="180" x2="150" y2="180" stroke="#8f6f2e" stroke-opacity="0.6" stroke-width="1.5"/>
+    <line x1="30" y1="240" x2="150" y2="240" stroke="#8e887d" stroke-width="1"/>
+    <line x1="30" y1="300" x2="150" y2="300" stroke="#8f6f2e" stroke-opacity="0.6" stroke-width="1.5"/>
+
+    <!-- Gold Shield / Node Icon (Central Authorisation checkpoint) -->
+    <polygon points="90,75 120,95 120,135 90,155 60,135 60,95" fill="#fbf8f2" stroke="#8f6f2e" stroke-width="3"/>
+    <!-- Lock core in gold -->
+    <circle cx="90" cy="110" r="8" fill="#8f6f2e"/>
+    <path d="M 85 110 v 10 h 10 v -10" stroke="#8f6f2e" stroke-width="2" fill="none"/>
+
+    <!-- Intercepted paths hitting the gold guard -->
+    <circle cx="30" cy="80" r="5" fill="#8f6f2e"/>
+    <circle cx="30" cy="195" r="5" fill="#8f6f2e"/>
+    <circle cx="30" cy="310" r="5" fill="#8f6f2e"/>
+
+    <!-- Routing decision nodes inside -->
+    <path d="M 90 155 V 220" stroke="#8f6f2e" stroke-width="2" stroke-dasharray="4 4"/>
+    <circle cx="90" cy="235" r="6" fill="#8f6f2e"/>
+  </g>
+
+  <!-- Final Clean Output Stream (Right side) -->
+  <g stroke-width="2.5">
+    <!-- Securely authorized output stream -->
+    <path d="M 900 315 L 1050 315" stroke="#8f6f2e" stroke-width="3"/>
+    <path d="M 900 430 L 1050 430" stroke="#1b1a17"/>
+
+    <!-- Output node blocks -->
+    <rect x="950" y="300" width="70" height="30" rx="6" fill="#fbf8f2" stroke="#8f6f2e" stroke-width="2"/>
+    <rect x="950" y="415" width="70" height="30" rx="6" fill="#fbf8f2" stroke="#8e887d"/>
+
+    <!-- Output check/status markers -->
+    <polyline points="970,315 978,323 992,307" stroke="#8f6f2e" stroke-width="2.5" fill="none"/>
+    <polyline points="970,430 978,438 992,422" stroke="#1b1a17" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Rejected / Stopped Attack Vectors (Dead ends with cross markers) -->
+  <g stroke="#57534b" stroke-width="1.5">
+    <!-- Blocked attack 1 -->
+    <line x1="620" y1="150" x2="640" y2="170"/>
+    <line x1="640" y1="150" x2="620" y2="170"/>
+    <!-- Blocked attack 2 -->
+    <line x1="620" y1="230" x2="640" y2="250"/>
+    <line x1="640" y1="230" x2="620" y2="250"/>
+  </g>
+
+  <!-- Dimension line / engineering annotation marks -->
+  <g stroke="#8e887d" stroke-width="1" stroke-dasharray="2 2">
+    <line x1="360" y1="500" x2="500" y2="500"/>
+    <line x1="360" y1="495" x2="360" y2="505"/>
+    <line x1="500" y1="495" x2="500" y2="505"/>
+
+    <line x1="720" y1="535" x2="900" y2="535"/>
+    <line x1="720" y1="530" x2="720" y2="540"/>
+    <line x1="900" y1="530" x2="900" y2="540"/>
+  </g>
+
+  <!-- Subtle legend ticks / scale indicator in corner -->
+  <g transform="translate(120, 95)" stroke="#8e887d" stroke-width="1">
+    <line x1="0" y1="0" x2="20" y2="0"/>
+    <line x1="0" y1="-3" x2="0" y2="3"/>
+    <line x1="10" y1="-2" x2="10" y2="2"/>
+    <line x1="20" y1="-3" x2="20" y2="3"/>
+  </g>
+  <g transform="translate(1060, 95)" stroke="#8e887d" stroke-width="1">
+    <line x1="-20" y1="0" x2="0" y2="0"/>
+    <line x1="-20" y1="-3" x2="-20" y2="3"/>
+    <line x1="-10" y1="-2" x2="-10" y2="2"/>
+    <line x1="0" y1="-3" x2="0" y2="3"/>
+  </g>
+</svg>
