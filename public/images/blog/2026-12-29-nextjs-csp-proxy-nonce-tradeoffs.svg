@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dot-grid" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1" fill="#6f6b63" fill-opacity="0.3"/>
+    </pattern>
+    <pattern id="diag-stripes" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#6f6b63" stroke-width="1.5" stroke-opacity="0.25"/>
+    </pattern>
+  </defs>
+
+  <!-- Background grid filling safe area -->
+  <rect x="120" y="90" width="960" height="450" fill="url(#dot-grid)" />
+
+  <!-- Blueprint framing / coordinate axes -->
+  <line x1="160" y1="480" x2="1040" y2="480" stroke="#6f6b63" stroke-width="1.5" stroke-opacity="0.6"/>
+  <line x1="160" y1="140" x2="160" y2="480" stroke="#6f6b63" stroke-width="1.5" stroke-opacity="0.6"/>
+
+  <!-- Ticks on axes -->
+  <path d="M 270 480 v -6 M 380 480 v -6 M 490 480 v -6 M 600 480 v -6 M 710 480 v -6 M 820 480 v -6 M 930 480 v -6 M 1040 480 v -6" stroke="#6f6b63" stroke-width="1.5" stroke-opacity="0.6"/>
+  <path d="M 160 420 h -6 M 160 360 h -6 M 160 300 h -6 M 160 240 h -6 M 160 180 h -6" stroke="#6f6b63" stroke-width="1.5" stroke-opacity="0.6"/>
+
+  <!-- Architecture layers: CDN / Edge / Origin -->
+  <!-- Layer 1: Static Edge / CDN Cache (Impaired/Bypassed) -->
+  <rect x="220" y="160" width="180" height="260" rx="6" fill="#191916" stroke="#a6a298" stroke-width="2" stroke-opacity="0.5"/>
+  <rect x="240" y="190" width="140" height="40" rx="4" fill="#121210" stroke="#6f6b63" stroke-width="1.5"/>
+  <line x1="260" y1="210" x2="300" y2="210" stroke="#a6a298" stroke-width="2"/>
+  <circle cx="340" cy="210" r="4" fill="#a6a298" fill-opacity="0.5"/>
+
+  <!-- Static cache miss cross-out / warning -->
+  <path d="M 260 270 L 360 370 M 360 270 L 260 370" stroke="#6f6b63" stroke-width="2" stroke-opacity="0.4"/>
+  <rect x="240" y="340" width="140" height="50" rx="4" fill="url(#diag-stripes)" stroke="#6f6b63" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Connecting pipeline 1 (Diverted/Bypassed cache) -->
+  <path d="M 400 290 L 480 290" stroke="#a6a298" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- Layer 2: The Proxy / Dynamic Nonce Interceptor (THE FOCAL POINT IN GOLD) -->
+  <rect x="480" y="130" width="240" height="320" rx="8" fill="#191916" stroke="#c8a45c" stroke-width="3"/>
+  
+  <!-- Stylized Code window representing Proxy transformation -->
+  <rect x="510" y="165" width="180" height="130" rx="4" fill="#121210" stroke="#c8a45c" stroke-width="2"/>
+  <!-- Code block lines inside proxy -->
+  <line x1="535" y1="195" x2="615" y2="195" stroke="#a6a298" stroke-width="2"/>
+  <line x1="535" y1="225" x2="650" y2="225" stroke="#c8a45c" stroke-width="3"/>
+  <line x1="535" y1="255" x2="585" y2="255" stroke="#a6a298" stroke-width="2"/>
+  <!-- Glowing gold injection nodes -->
+  <circle cx="535" cy="225" r="4" fill="#c8a45c"/>
+  <circle cx="665" cy="225" r="4" fill="#c8a45c"/>
+
+  <!-- Data flow inside proxy panel -->
+  <path d="M 600 310 V 360" stroke="#c8a45c" stroke-width="2.5"/>
+  <polygon points="600,375 593,360 607,360" fill="#c8a45c"/>
+
+  <rect x="520" y="380" width="160" height="45" rx="4" fill="#121210" stroke="#c8a45c" stroke-width="2"/>
+  <line x1="545" y1="402" x2="655" y2="402" stroke="#c8a45c" stroke-width="2"/>
+
+  <!-- Connecting pipeline 2 (Secure Output) -->
+  <path d="M 720 290 L 800 290" stroke="#f2efe8" stroke-width="2.5"/>
+  <polygon points="815,290 800,282 800,298" fill="#f2efe8"/>
+
+  <!-- Layer 3: Origin / Next.js Server & Client Execution -->
+  <rect x="815" y="160" width="170" height="260" rx="6" fill="#191916" stroke="#f2efe8" stroke-width="2"/>
+  
+  <rect x="840" y="195" width="120" height="50" rx="4" fill="#121210" stroke="#a6a298" stroke-width="2"/>
+  <line x1="860" y1="220" x2="940" y2="220" stroke="#f2efe8" stroke-width="2"/>
+
+  <rect x="840" y="275" width="120" height="50" rx="4" fill="#121210" stroke="#a6a298" stroke-width="2"/>
+  <circle cx="865" cy="300" r="6" fill="#f2efe8"/>
+  <line x1="885" y1="300" x2="935" y2="300" stroke="#a6a298" stroke-width="2"/>
+
+  <rect x="840" y="350" width="120" height="40" rx="4" fill="#121210" stroke="#a6a298" stroke-width="1.5"/>
+  <line x1="860" y1="370" x2="920" y2="370" stroke="#a6a298" stroke-width="2"/>
+
+  <!-- Performance trade-off latency waves / comparison brackets -->
+  <path d="M 220 445 C 310 455, 310 435, 400 445" stroke="#6f6b63" stroke-width="2"/>
+  <path d="M 480 475 C 600 495, 600 455, 720 475" stroke="#c8a45c" stroke-width="2.5"/>
+  <path d="M 815 445 C 895 455, 895 435, 985 445" stroke="#f2efe8" stroke-width="2"/>
+
+  <!-- Dimension line / Annotation ticks -->
+  <line x1="480" y1="105" x2="720" y2="105" stroke="#c8a45c" stroke-width="1.5"/>
+  <line x1="480" y1="100" x2="480" y2="110" stroke="#c8a45c" stroke-width="1.5"/>
+  <line x1="720" y1="100" x2="720" y2="110" stroke="#c8a45c" stroke-width="1.5"/>
+  <!-- Center marker notch -->
+  <line x1="600" y1="100" x2="600" y2="110" stroke="#c8a45c" stroke-width="2"/>
+
+  <!-- Decorative technical registration crosshairs -->
+  <g stroke="#6f6b63" stroke-width="1" stroke-opacity="0.8">
+    <line x1="140" y1="110" x2="160" y2="110" />
+    <line x1="150" y1="100" x2="150" y2="120" />
+    
+    <line x1="1040" y1="110" x2="1060" y2="110" />
+    <line x1="1050" y1="100" x2="1050" y2="120" />
+
+    <line x1="140" y1="510" x2="160" y2="510" />
+    <line x1="150" y1="500" x2="150" y2="520" />
+
+    <line x1="1040" y1="510" x2="1060" y2="510" />
+    <line x1="1050" y1="500" x2="1050" y2="520" />
+  </g>
+
+  <!-- Flow packets moving into proxy -->
+  <circle cx="440" cy="290" r="4" fill="#c8a45c"/>
+  <circle cx="460" cy="290" r="3" fill="#a6a298"/>
+</svg>
