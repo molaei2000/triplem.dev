@@ -11,7 +11,7 @@ When building complex data-driven applications with Nuxt, managing component lif
 
 A common anti-pattern that senior front-end engineers encounter involves passing static values or the global `$route` proxy directly to the `pageKey` property on `<NuxtPage>`. This misconfiguration subverts Nuxt's page caching mechanisms, causes unintended component mounting behavior, or leads to silent lifecycle bugs where stale data leaks across navigation events.
 
-### The Problem Pattern
+## The Problem Pattern
 
 Developers frequently attempt to control page re-rendering by providing a hardcoded string or the reactive `$route` object directly to the `pageKey` prop within root layout structures:
 
@@ -27,16 +27,16 @@ Developers frequently attempt to control page re-rendering by providing a hardco
 </template>
 ```
 
-### Why It Is Problematic
+## Why It Is Problematic
 
 1. **Static Keys Disable Route Updates**: Passing a static string like `"static"` forces `<NuxtPage>` to render the page component exactly once upon initial mount. Subsequent URL mutations and navigation actions update the browser history, but the underlying Vue component instance never unmounts, re-creates, or re-fetches data, rendering dynamic views unresponsive to route changes.
 2. **Global `$route` Anti-Pattern**: Utilizing the global `$route` object directly inside template expressions or bindings can lead to race conditions and synchronization errors with Nuxt's internal `<Suspense>` implementation. Because Nuxt's suspense architecture initiates the new page component *before* completely unmounting the previous one, relying on the global `$route` proxy can trigger incorrect path evaluations or mismatched route payload extractions.
 
-### The Improved Pattern
+## The Improved Pattern
 
 To ensure predictable rendering behavior and robust cache invalidation, configure `pageKey` by passing a dynamic callback function that accepts the resolved route parameter, or handle it via `definePageMeta` directly inside the page component.
 
-#### Option A: Dynamic Function on `<NuxtPage>`
+### Option A: Dynamic Function on `<NuxtPage>`
 
 Pass a callback function that evaluates the route location safely without relying on global state proxies:
 
@@ -47,7 +47,7 @@ Pass a callback function that evaluates the route location safely without relyin
 </template>
 ```
 
-#### Option B: Utilizing `definePageMeta` in Page Components
+### Option B: Utilizing `definePageMeta` in Page Components
 
 Alternatively, encapsulate the key logic within individual page files using `definePageMeta`:
 
@@ -65,12 +65,12 @@ definePageMeta({
 </template>
 ```
 
-### Trade-Offs and Operational Complexity
+## Trade-Offs and Operational Complexity
 
 - **Re-rendering Cost**: Forcing a dynamic `pageKey` based on `route.fullPath` ensures that navigation events always trigger a fresh component instance lifecycle, executing hooks (`onMounted`, `useAsyncData`, etc.) from scratch. While this eliminates state-leakage bugs, it increases execution overhead on navigation if components perform heavy initialization.
 - **State Preservation**: If you *want* to preserve component state across navigation (e.g., maintaining scroll positions or input values between sibling routes), a universal dynamic key is inappropriate. In such scenarios, prefer fine-grained state management (like `useState` or Pinia) rather than relying on component destruction and re-creation.
 
-### When the Original Pattern Is Appropriate
+## When the Original Pattern Is Appropriate
 
 Using a static `pageKey` (or omitting it entirely to rely on default route matching behavior) is appropriate when a layout wrapper houses persistent UI shells—such as persistent audio players, chat widgets, or navigation sidebars—that must remain completely untouched while inner content changes. However, when managing isolated view transitions that require fresh data fetching cycles, always favor a route-derived function.
 

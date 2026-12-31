@@ -195,4 +195,4 @@ async function PublicPost({ slug }: { slug: string }) {
 
 ## منابع
 
-- https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes
+- [مستندات Dynamic Route Segments در Next.js](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes)

@@ -1,6 +1,6 @@
 ---
-title: "Nuxt Pro Tip: Don't Rely on Server Middleware to Protect Pages"
-description: "Nuxt server middleware matches routes case-sensitively while pages do not, and encoded slashes bypass sensitive mode. Enforce access checks in API routes."
+title: "نکته حرفه‌ای Nuxt: برای محافظت از صفحات به میدل‌ور سرور تکیه نکنید"
+description: "میدل‌ور سرور Nuxt مسیرها را با حساسیت به حروف بزرگ و کوچک تطبیق می‌دهد در حالی که صفحات این‌گونه نیستند، و اسلش‌های انکودشده حتی حالت sensitive را دور می‌زنند. بررسی دسترسی را در مسیرهای API اعمال کنید."
 date: 2026-12-28
 cover: /images/blog/2026-12-28-nuxt-server-middleware-case-routing.svg
 tags: [pro-tip, nuxt, security, routing, middleware, nitro]
@@ -32,7 +32,7 @@ export default defineNuxtConfig({
 همان‌طور که در [راهنمای مسیریابی سفارشی Nuxt](https://nuxt.com/docs/4.x/guide/recipes/custom-routing) مستند شده است، این عدم تطابق ناشی از نحوه‌ی ارزیابی URLهای ورودی توسط هر لایه زمانی است که ویژگی `router.options.sensitive` فعال نباشد:
 
 - **میدل‌ور سرور نسبت به بزرگی و کوچکی حروف حساس است (Case-sensitive).** ویژگی `route` روی هندلری که از طریق `serverHandlers` یا `addServerHandler` رجیستر شده، دقیقاً با همان بزرگی و کوچکی حروف تطبیق داده می‌شود. مسیر `/admin` با `/Admin` یا `/ADMIN/report` تطابق پیدا نمی‌کند.
-- **مسیریابی صفحات به طور پیش‌فرض نسبت به حروف حساس نیست.** وو روتر (Vue Router) مسیرهای `/Admin` و `/ADMIN/report` را با `pages/admin/index.vue` و `pages/admin/report.vue` تطبیق داده و آن‌ها را به طور عادی رندر می‌کند.
+- **مسیریابی صفحات به طور پیش‌فرض نسبت به حروف حساس نیست.** Vue Router مسیرهای `/Admin` و `/ADMIN/report` را با `pages/admin/index.vue` و `pages/admin/report.vue` تطبیق داده و آن‌ها را به طور عادی رندر می‌کند.
 - **قوانین مسیر (Route rules) حروف هر دو طرف را به کوچک تبدیل می‌کنند (Lowercase).** مگر اینکه `router.options.sensitive` برابر با `true` باشد، Nuxt [قوانین مسیر](https://nuxt.com/docs/4.x/guide/concepts/rendering#route-rules) را با کوچک کردن حروف هم مسیر درخواست ورودی و هم الگوی قانون، تطبیق می‌دهد. یک قانون برای `/products/**` روی `/Products/ABC1` اعمال می‌شود، که این واقعیت را که میدل‌ور سرور روی `/products` اعمال نمی‌شود، بیشتر پنهان می‌کند.
 
 نتیجه یک مرز نامتقارن است: قوانین مسیر و Vue Router حروف را نرمال‌سازی می‌کنند، در حالی که میدل‌ور سرور محدود به مسیر، حساسیت دقیق به حروف را اعمال می‌کند.
@@ -87,7 +87,7 @@ export default defineNuxtConfig({
 هنگام ممیزی پیکربندی مسیریابی سفارشی، مرز بین `app/router.options.ts` و هوک‌های زمان بیلد را نیز واضح نگه دارید:
 
 - از `nuxt.config.ts` (بخش `router.options`) برای گزینه‌های قابل سریال‌سازی مانند `sensitive` ،`strict` ،`hashMode` یا `scrollBehaviorType` استفاده کنید.
-- زمانی که به توابع غیرقابل سریال‌سازی مانند `history` یا `routes` سفارشی نیاز دارید، از `app/router.options.ts` استفاده کنید. به خاطر داشته باشید که مسیرهای بازگردانده شده از `router.options.ts` با متدادیتاهای `definePageMeta` از کامپوننت‌های هدف خود غنی **نمی‌شوند**.
+- زمانی که به توابع غیرقابل سریال‌سازی مانند `history` یا `routes` سفارشی نیاز دارید، از `app/router.options.ts` استفاده کنید. به خاطر داشته باشید که مسیرهای بازگردانده شده از `router.options.ts` با متادیتای `definePageMeta` از کامپوننت‌های هدف خود غنی **نمی‌شوند**.
 - هنگام افزودن یا فیلتر کردن مسیرهایی که نیاز به استخراج `definePageMeta` دارند، از هوک زمان بیلد `pages:extend` (یا [`extendPages` / `extendRouteRules`](https://nuxt.com/docs/4.x/api/kit/pages) در یک ماژول Nuxt) استفاده کنید.
 - اگر ماژولی گزینه‌های روتر را از طریق `pages:routerOptions` رجیستر می‌کند، گزینه‌ی `optional: true` را پاس دهید مگر اینکه قصد داشته باشید مسیریابی مبتنی بر صفحه را زمانی که هیچ پوشه‌ی `pages` استفاده نشده است، به زور فعال کنید.
 

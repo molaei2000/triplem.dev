@@ -9,7 +9,7 @@ draft: false
 
 Nitro `v3.0.26123000` has been released, bringing targeted improvements to runtime request context introspection, Vite scanning behavior, and preset-specific deployment packaging. For engineers building observability, edge runtimes, and custom middleware on top of Nitro, the headline change is that server code can now see which route rule pattern answered a request, not just the merged options.
 
-### What Changed in Nitro v3.0.26123000
+## What Changed in Nitro v3.0.26123000
 
 - **Matched route rules on the event context**: `event.context.matchedRules` exposes each route rule that matched the request together with the pattern it came from ([#5376](https://github.com/nitrojs/nitro/pull/5376)). The same data is now typed on the return value of `getRouteRules()`.
 - **Vite Integration**: Fixes server scan behavior to properly watch missing directories located outside the primary Vite root directory ([#5365](https://github.com/nitrojs/nitro/pull/5365)).
@@ -18,7 +18,7 @@ Nitro `v3.0.26123000` has been released, bringing targeted improvements to runti
 - **Vercel Preset Update**: Triggered functions are now served from their own function ([#5378](https://github.com/nitrojs/nitro/pull/5378)).
 - **Zephyr Preset Support**: Resolves `workerd` entries and adds support for static deployments ([#5362](https://github.com/nitrojs/nitro/pull/5362)).
 
-### Why It Matters for Production Applications
+## Why It Matters for Production Applications
 
 Nitro already merged every matching route rule into `event.context.routeRules`. That object tells you *what* applies to a request (for example, that `cors` is enabled or a `proxy` target is set), but not *which rule key* it came from. Once rules are merged, the pattern is lost.
 
@@ -44,7 +44,7 @@ export default defineHandler((event) => {
 
 If you only have a method and a path (outside a request, or in tooling), `getRouteRules(method, pathname).matchedRules` returns the same data with a correct type.
 
-### Behavior Change: Route Rules Are Now Frozen
+## Behavior Change: Route Rules Are Now Frozen
 
 Matched rules are shared between requests, so a mutation on one request could leak into later ones (and, for rule options, into other paths). To prevent that, each match is now deeply frozen the first time a method and path are matched:
 
@@ -58,14 +58,14 @@ const headers = { ...event.context.routeRules?.headers, "x-custom": "value" };
 
 `getRouteRules()` and `event.context.matchedRules` are typed as deeply read-only, so writes to them fail type-checking. `event.context.routeRules` is only typed as a shallow `Readonly` by h3, which means a nested write like the one above still compiles and only fails at runtime. Search your server code and plugins for in-place writes to `routeRules` before upgrading.
 
-### Preset and Build Reliability Updates
+## Preset and Build Reliability Updates
 
 For applications targeting multiple serverless and edge targets, the preset-level adjustments address notable edge cases:
 
 1. **Vercel**: Triggered functions now get their own function output instead of sharing one, so check your Vercel output layout if you rely on its structure.
 2. **Cloudflare & Zephyr**: Fixing name deduplication for Cloudflare bindings ensures that multi-binding environments (KV namespaces, D1 databases, R2 buckets, and Service Bindings) map cleanly without accidental overrides. Zephyr now resolves `workerd` entries and supports static deployments.
 
-### Migration and Compatibility
+## Migration and Compatibility
 
 - Replace any in-place mutation of `event.context.routeRules` with a copy, as described above.
 - If your monorepo places shared server utilities outside the Vite root, verify that those directories are now picked up by the dev watcher.

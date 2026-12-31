@@ -195,4 +195,4 @@ If `PrivatePost` reads `cookies()` without its own `<Suspense>` boundary, an unl
 
 ## Sources
 
-- https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes
+- [Next.js Dynamic Route Segments Documentation](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes)

@@ -3,7 +3,7 @@ title: "Next.js Pro Tip: Serve Markdown to AI Agents via Accept Headers"
 description: "Learn how to use Next.js rewrites and Route Handlers with Accept header matching to serve Markdown variants and HTML from the same URL."
 date: 2026-12-27
 cover: /images/blog/2026-12-27-nextjs-content-negotiation-rewrites-accept-header.svg
-tags: []
+tags: [next.js, pro-tip, routing, caching]
 draft: false
 ---
 
@@ -11,19 +11,19 @@ Modern web applications increasingly need to serve different representations of 
 
 Using separate URL structures like `/docs/slug` for humans and `/api/markdown/slug` for agents creates architectural friction, splits your SEO equity, and forces you to maintain dual routing logic. Next.js supports content negotiation out of the box by combining configuration-level rewrites with header matching and standard Route Handlers.
 
-### The Problem
+## The Problem
 
 A common anti-pattern is building separate endpoints for alternative content formats or failing to account for cache partitioning when multiple response formats share a common path. If you return different content types from the exact same URL based on request headers without informing upstream CDNs or proxies, shared caches will inevitably serve a raw Markdown document to a web browser—or conversely, serve an HTML document to an AI agent expecting text structure.
 
 Furthermore, developers often attempt complex negotiation inside UI components or Server Components, cluttering rendering logic with request header inspections that bypass static rendering optimization entirely.
 
-### The Improved Pattern
+## The Improved Pattern
 
 To implement content negotiation cleanly in Next.js, leverage `next.config.js` rewrites with `has` filters matching the `Accept` header. This routes requests containing `text/markdown` to a dedicated Route Handler while leaving standard browser requests untouched.
 
 First, configure your rewrites in `next.config.js` to intercept requests matching the target path pattern when the client's `Accept` header includes `text/markdown`:
 
-```js filename="next.config.js"
+```js [next.config.js]
 module.exports = {
   async rewrites() {
     return [
@@ -45,7 +45,7 @@ module.exports = {
 
 Next, implement the corresponding Route Handler to process the dynamic path parameter, fetch the underlying Markdown source, and return it with explicit content-type and cache-variation headers:
 
-```ts filename="app/docs/md/[...slug]/route.ts"
+```ts [app/docs/md/[...slug]/route.ts]
 import { getDocsMd, generateDocsStaticParams } from '@/lib/docs'
 
 export async function generateStaticParams() {
@@ -69,7 +69,7 @@ export async function GET(_: Request, ctx: RouteContext<'/docs/md/[...slug]'>) {
 }
 ```
 
-### Trade-offs and Operational Caveats
+## Trade-offs and Operational Caveats
 
 While this pattern keeps your URLs unified and clean, you must consider several architectural trade-offs:
 
