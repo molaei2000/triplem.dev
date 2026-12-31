@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dot-grid" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#8e887d" fill-opacity="0.35"/>
+    </pattern>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8f6f2e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#eae5da" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background grid covering safe area context -->
+  <rect x="120" y="90" width="960" height="450" fill="url(#dot-grid)" />
+
+  <!-- Structural blueprint axes & coordinate ticks -->
+  <line x1="160" y1="480" x2="1040" y2="480" stroke="#8e887d" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.6"/>
+  <line x1="160" y1="150" x2="160" y2="480" stroke="#8e887d" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.6"/>
+  
+  <g stroke="#8e887d" stroke-width="1" stroke-opacity="0.7">
+    <line x1="160" y1="150" x2="152" y2="150"/>
+    <line x1="160" y1="210" x2="155" y2="210"/>
+    <line x1="160" y1="270" x2="152" y2="270"/>
+    <line x1="160" y1="330" x2="155" y2="330"/>
+    <line x1="160" y1="390" x2="152" y2="390"/>
+    <line x1="160" y1="450" x2="155" y2="450"/>
+
+    <line x1="280" y1="480" x2="280" y2="488"/>
+    <line x1="460" y1="480" x2="460" y2="485"/>
+    <line x1="640" y1="480" x2="640" y2="488"/>
+    <line x1="820" y1="480" x2="820" y2="485"/>
+    <line x1="1000" y1="480" x2="1000" y2="488"/>
+  </g>
+
+  <!-- Stacked Architectural Planes: Motif 2 (Isometric / Parallelogram Layers representing Nitro v3 Event Context architecture) -->
+
+  <!-- Layer 1: Bottom (Vite Root Scanning / Base Engine) -->
+  <g transform="translate(180, 360)">
+    <polygon points="0,60 360,120 720,60 360,0" fill="#eae5da" stroke="#8e887d" stroke-width="2"/>
+    <!-- Internal code blocks / schematic traces -->
+    <path d="M120,50 L240,70 L300,55" stroke="#57534b" stroke-width="1.5" stroke-opacity="0.6"/>
+    <path d="M420,70 L540,50 L600,60" stroke="#57534b" stroke-width="1.5" stroke-opacity="0.6"/>
+    <rect x="200" y="30" width="40" height="12" rx="3" fill="#fbf8f2" stroke="#8e887d" stroke-width="1.5"/>
+    <rect x="480" y="40" width="60" height="12" rx="3" fill="#fbf8f2" stroke="#8e887d" stroke-width="1.5"/>
+  </g>
+
+  <!-- Layer 2: Middle (Cloudflare Bindings Optimization) -->
+  <g transform="translate(180, 250)">
+    <polygon points="0,60 360,120 720,60 360,0" fill="#eae5da" stroke="#57534b" stroke-width="2"/>
+    <!-- Internal circuit routing -->
+    <line x1="180" y1="60" x2="360" y2="90" stroke="#57534b" stroke-width="1.5"/>
+    <line x1="360" y1="90" x2="540" y2="60" stroke="#57534b" stroke-width="1.5"/>
+    <circle cx="360" cy="90" r="5" fill="#1b1a17"/>
+    <rect x="300" y="45" width="30" height="12" rx="3" fill="#fbf8f2" stroke="#57534b" stroke-width="1.5"/>
+    <rect x="390" y="45" width="30" height="12" rx="3" fill="#fbf8f2" stroke="#57534b" stroke-width="1.5"/>
+  </g>
+
+  <!-- Layer 3: Top / GOLD ACCENT (Route Rules on Event Context - The headline feature) -->
+  <g transform="translate(180, 140)">
+    <polygon points="0,60 360,120 720,60 360,0" fill="#fbf8f2" stroke="#8f6f2e" stroke-width="3"/>
+    <polygon points="0,60 360,120 720,60 360,0" fill="url(#glow)"/>
+    
+    <!-- Gold annotated focus blocks representing injected route rules in context -->
+    <rect x="220" y="45" width="80" height="16" rx="4" fill="#eae5da" stroke="#8f6f2e" stroke-width="2"/>
+    <rect x="340" y="45" width="40" height="16" rx="4" fill="#eae5da" stroke="#8f6f2e" stroke-width="2"/>
+    <rect x="420" y="45" width="80" height="16" rx="4" fill="#eae5da" stroke="#8f6f2e" stroke-width="2"/>
+
+    <!-- Accent trace connection -->
+    <path d="M120,65 L220,53" stroke="#8f6f2e" stroke-width="2"/>
+    <path d="M500,53 L600,65" stroke="#8f6f2e" stroke-width="2"/>
+  </g>
+
+  <!-- Vertical Alignment Pins / Drop-lines passing through the architectural layers -->
+  <g stroke-dasharray="3 3">
+    <!-- Left pin -->
+    <line x1="300" y1="200" x2="300" y2="420" stroke="#57534b" stroke-width="1.5" stroke-opacity="0.8"/>
+    <circle cx="300" cy="200" r="4" fill="#8f6f2e" stroke="#8f6f2e"/>
+    <circle cx="300" cy="310" r="3" fill="#57534b"/>
+    <circle cx="300" cy="420" r="3" fill="#57534b"/>
+
+    <!-- Center gold injection pin (The exact point of the article) -->
+    <line x1="540" y1="200" x2="540" y2="420" stroke="#8f6f2e" stroke-width="2.5" stroke-opacity="0.9"/>
+    <circle cx="540" cy="200" r="6" fill="#eae5da" stroke="#8f6f2e" stroke-width="3"/>
+    <circle cx="540" cy="310" r="4" fill="#8f6f2e"/>
+    <circle cx="540" cy="420" r="4" fill="#8f6f2e"/>
+
+    <!-- Right pin -->
+    <line x1="780" y1="200" x2="780" y2="420" stroke="#57534b" stroke-width="1.5" stroke-opacity="0.8"/>
+    <circle cx="780" cy="200" r="4" fill="#57534b"/>
+    <circle cx="780" cy="310" r="3" fill="#57534b"/>
+    <circle cx="780" cy="420" r="3" fill="#57534b"/>
+  </g>
+
+  <!-- Dimension / Precision Callout brackets on the right side -->
+  <g transform="translate(940, 195)">
+    <line x1="0" y1="0" x2="15" y2="0" stroke="#8e887d" stroke-width="1.5"/>
+    <line x1="15" y1="0" x2="15" y2="125" stroke="#8e887d" stroke-width="1.5"/>
+    <line x1="0" y1="125" x2="15" y2="125" stroke="#8e887d" stroke-width="1.5"/>
+    
+    <!-- Gold bracket tick highlighting context injection layer -->
+    <line x1="10" y1="0" x2="22" y2="0" stroke="#8f6f2e" stroke-width="2"/>
+    <line x1="22" y1="0" x2="22" y2="65" stroke="#8f6f2e" stroke-width="2"/>
+    <line x1="10" y1="65" x2="22" y2="65" stroke="#8f6f2e" stroke-width="2"/>
+  </g>
+
+  <!-- Version / Release tag schematic box at top-left safe area -->
+  <g transform="translate(160, 105)">
+    <rect x="0" y="0" width="140" height="32" rx="6" fill="#fbf8f2" stroke="#8f6f2e" stroke-width="2"/>
+    <circle cx="16" cy="16" r="5" fill="#8f6f2e"/>
+    <line x1="30" y1="16" x2="120" y2="16" stroke="#1b1a17" stroke-width="2" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Secondary architectural schematic detail (Bottom data flow trace) -->
+  <g transform="translate(180, 485)">
+    <path d="M0,0 L200,0 L230,20 L490,20 L520,0 L720,0" stroke="#8e887d" stroke-width="1.5" stroke-opacity="0.7"/>
+    <circle cx="360" cy="20" r="3" fill="#8f6f2e"/>
+  </g>
+</svg>
